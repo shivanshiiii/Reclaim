@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> reclaim-pwa@1.0.0 test
+> playwright test
+
+
+Running 2 tests using 1 worker
+
+(node:374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 e2e/workflow.spec.ts:2:1 › landing search and fully functional report flow (1.6s)
+  ✓  2 e2e/workflow.spec.ts:25:1 › responsive landing screenshots (2.0s)
+
+  2 passed (4.6s)

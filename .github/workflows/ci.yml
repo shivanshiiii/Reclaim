@@ -1,0 +1,45 @@
+name: tests-and-build
+on: [push, pull_request]
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r services/matching-service/requirements.txt
+      - run: python -m unittest discover -s tests -p 'test_engine.py' -v
+      - run: python scripts/evaluate.py --pairs 40
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "21", cache: maven}
+      - run: mvn -B -f services/core-api/pom.xml verify
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --audit-level=high
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: {ENCODER_MODE: lightweight, NEURAL_BUILD: "false"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install httpx Pillow numpy
+      - run: docker compose up -d --build
+      - run: |
+          for i in $(seq 1 60); do curl -fsS http://localhost:8080/api/v1/listings && break; sleep 5; done
+          python tests/e2e_api.py
+          python tests/e2e_community.py
+      - if: always()
+        run: docker compose logs --tail=100 && docker compose down -v

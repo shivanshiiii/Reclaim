@@ -1,0 +1,121 @@
+services:
+  postgres:
+    build: {context: infrastructure/docker, dockerfile: Postgres.Dockerfile}
+    environment:
+      POSTGRES_DB: reclaim
+      POSTGRES_USER: reclaim
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-reclaim-local-password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U reclaim -d reclaim"],interval: 5s,timeout: 5s,retries: 15}
+    restart: unless-stopped
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server","--requirepass","${REDIS_PASSWORD:-reclaim-local-redis}","--maxmemory","128mb","--maxmemory-policy","noeviction"]
+    restart: unless-stopped
+  rabbitmq:
+    image: rabbitmq:4.0-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: reclaim
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:-reclaim-local-broker}
+    volumes: [rabbitdata:/var/lib/rabbitmq]
+    healthcheck: {test: ["CMD","rabbitmq-diagnostics","-q","ping"],interval: 10s,timeout: 5s,retries: 15}
+    restart: unless-stopped
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
+    environment:
+      MINIO_ROOT_USER: reclaim
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-reclaim-local-minio}
+    volumes: [objects:/data]
+    restart: unless-stopped
+  matching:
+    build:
+      context: services/matching-service
+      args: {NEURAL: "${NEURAL_BUILD:-true}"}
+    environment:
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-internal-change-me}
+      ENCODER_MODE: ${ENCODER_MODE:-neural}
+      MATCH_RADIUS_KM: ${MATCH_RADIUS_KM:-25}
+      MATCH_DECAY_DAYS: ${MATCH_DECAY_DAYS:-14}
+      S3_ENDPOINT: http://minio:9000
+      AWS_ACCESS_KEY_ID: reclaim
+      AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:-reclaim-local-minio}
+      AWS_DEFAULT_REGION: us-east-1
+      S3_BUCKET: reclaim-images
+      S3_AUTO_CREATE: "true"
+    volumes: [models:/models]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    depends_on: [minio]
+    restart: unless-stopped
+  core-api:
+    build: services/core-api
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/reclaim
+      DB_USER: reclaim
+      DB_PASSWORD: ${DB_PASSWORD:-reclaim-local-password}
+      MIGRATION_MODE: flyway
+      VECTOR_DB: "true"
+      STORAGE_MODE: s3
+      JWT_SECRET: ${JWT_SECRET:-local-only-development-secret-change-me-123456}
+      DATA_SECRET: ${DATA_SECRET:-dev-only-data-key-change-me}
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-internal-change-me}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@reclaim.test}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      MATCH_URL: http://matching:8000
+      MATCH_RADIUS_KM: ${MATCH_RADIUS_KM:-25}
+      RABBIT_ENABLED: "true"
+      RABBIT_URL: amqp://reclaim:${RABBIT_PASSWORD:-reclaim-local-broker}@rabbitmq:5672
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-reclaim-local-redis}
+    depends_on:
+      postgres: {condition: service_healthy}
+      matching: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+      redis: {condition: service_started}
+    restart: unless-stopped
+  worker:
+    build: services/background-worker
+    environment:
+      RABBIT_URL: amqp://reclaim:${RABBIT_PASSWORD:-reclaim-local-broker}@rabbitmq:5672
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-dev-internal-change-me}
+      CORE_URL: http://core-api:8080
+    depends_on:
+      rabbitmq: {condition: service_healthy}
+      core-api: {condition: service_started}
+    restart: unless-stopped
+  frontend:
+    build: frontend
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:80"]
+    depends_on: [core-api]
+    restart: unless-stopped
+  mailpit:
+    image: axllent/mailpit:v1.24
+    profiles: ["dev"]
+    ports: ["127.0.0.1:8025:8025"]
+  prometheus:
+    image: prom/prometheus:v3.3.1
+    profiles: ["monitoring"]
+    volumes: ["./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro","promdata:/prometheus"]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:12.0.0
+    profiles: ["monitoring"]
+    volumes: ["./infrastructure/grafana/provisioning:/etc/grafana/provisioning:ro","./infrastructure/grafana/dashboards:/var/lib/grafana/dashboards:ro","grafdata:/var/lib/grafana"]
+    ports: ["127.0.0.1:3001:3000"]
+volumes:
+  pgdata:
+  rabbitdata:
+  objects:
+  models:
+  promdata:
+  grafdata:

@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS users(id text PRIMARY KEY, email text UNIQUE NOT NULL, password text NOT NULL, name text NOT NULL, role text NOT NULL DEFAULT 'USER', created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS refresh_tokens(token text PRIMARY KEY, user_id text REFERENCES users ON DELETE CASCADE, expires bigint NOT NULL);
+CREATE TABLE IF NOT EXISTS listings(id text PRIMARY KEY, owner text REFERENCES users ON DELETE CASCADE, kind text NOT NULL CHECK(kind IN ('LOST','FOUND')), category text NOT NULL, lat double precision NOT NULL CHECK(lat BETWEEN -90 AND 90), lon double precision NOT NULL CHECK(lon BETWEEN -180 AND 180), event_time bigint NOT NULL, status text NOT NULL DEFAULT 'ACTIVE', revision integer NOT NULL DEFAULT 1, processing text NOT NULL DEFAULT 'QUEUED', data jsonb NOT NULL, created_at timestamptz DEFAULT now());
+CREATE INDEX IF NOT EXISTS listing_candidates ON listings(kind,category,status,event_time);
+CREATE INDEX IF NOT EXISTS listing_coords ON listings(lat,lon);
+CREATE TABLE IF NOT EXISTS listing_images(id text PRIMARY KEY, listing_id text REFERENCES listings ON DELETE CASCADE, object_key text NOT NULL);
+CREATE TABLE IF NOT EXISTS listing_embeddings(listing_id text PRIMARY KEY REFERENCES listings ON DELETE CASCADE, model text NOT NULL, data jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS potential_matches(id text PRIMARY KEY, lost text REFERENCES listings ON DELETE CASCADE, found text REFERENCES listings ON DELETE CASCADE, score double precision NOT NULL, data jsonb NOT NULL, UNIQUE(lost,found));
+CREATE TABLE IF NOT EXISTS ownership_claims(id text PRIMARY KEY, listing_id text REFERENCES listings ON DELETE CASCADE, claimant text REFERENCES users ON DELETE CASCADE, status text NOT NULL, evidence text NOT NULL, created_at timestamptz DEFAULT now());
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_claim ON ownership_claims(listing_id,claimant) WHERE status IN ('PENDING','APPROVED');
+CREATE UNIQUE INDEX IF NOT EXISTS one_approved_claim ON ownership_claims(listing_id) WHERE status IN ('APPROVED','COMPLETED');
+CREATE TABLE IF NOT EXISTS messages(id text PRIMARY KEY, claim_id text REFERENCES ownership_claims ON DELETE CASCADE, sender text REFERENCES users ON DELETE CASCADE, body text NOT NULL, created_at timestamptz DEFAULT now());
+CREATE INDEX IF NOT EXISTS message_history ON messages(claim_id,created_at);
+CREATE TABLE IF NOT EXISTS notifications(id text PRIMARY KEY, user_id text REFERENCES users ON DELETE CASCADE, event_key text NOT NULL, message text NOT NULL, read boolean DEFAULT false, created_at timestamptz DEFAULT now(), UNIQUE(user_id,event_key));
+CREATE TABLE IF NOT EXISTS abuse_reports(id text PRIMARY KEY, reporter text REFERENCES users ON DELETE CASCADE, listing_id text REFERENCES listings ON DELETE CASCADE, reason text NOT NULL, status text DEFAULT 'OPEN', created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS audit_logs(id text PRIMARY KEY, actor text, action text NOT NULL, target text NOT NULL, created_at timestamptz DEFAULT now());
+CREATE TABLE IF NOT EXISTS blocks(blocker text REFERENCES users ON DELETE CASCADE, blocked text REFERENCES users ON DELETE CASCADE, PRIMARY KEY(blocker,blocked));
+CREATE TABLE IF NOT EXISTS outbox_events(id text PRIMARY KEY, listing_id text REFERENCES listings ON DELETE CASCADE, revision integer NOT NULL, state text DEFAULT 'PENDING', attempts integer DEFAULT 0, next_at timestamptz DEFAULT now(), UNIQUE(listing_id,revision));

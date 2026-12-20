@@ -1,0 +1,10 @@
+# Optional AWS deployment (not executed)
+
+Use only an account and budget explicitly authorized by the owner. Costs depend on region, instance, storage, egress, backups and uptime; no service is assumed free. Prefer a small staged test and measure CPU/RAM before scaling. Neural CPU models need more memory than lightweight mode: start with a planning estimate of 8–16 GiB RAM for full stack, monitor actual RSS and adjust.
+
+- Launch an approved Ubuntu EC2 instance and encrypted EBS volume; mount persistent Docker storage. Security group: TCP 443/80 from public, restricted SSH from your IP or use Session Manager. Never publish DB, Redis, RabbitMQ or model ports.
+- Run infrastructure/aws/bootstrap.sh, re-login, clone project, run infrastructure/aws/configure-production.sh your-domain.example to create .env with strong secrets, or preserve existing secrets on an upgrade. Back up the encrypted private data key. Use instance role with least privilege (S3 bucket-specific get/put/delete, optionally CloudWatch logs). Avoid long-lived AWS keys. Set domain DNS, run production compose.
+- For AWS S3: remove MinIO endpoint, set bucket and region, disable S3_AUTO_CREATE, attach least-privilege credentials/role to matching service; restrict bucket public access and enable encryption. Ensure object gateway can access the bucket.
+- Database backup script: infrastructure/aws/backup.sh. Preserve data key separately, test pg_restore into a disposable database; backup object storage too. Configure CloudWatch or a monitoring agent (not provisioned).
+- Advanced alternative: ECS tasks/ECR, RDS PostgreSQL (confirm supported pgvector/PostGIS versions), ElastiCache, managed broker, private subnets, ALB and HTTPS. No advanced infrastructure resources are created by this repo.
+- Verify full workflow and actual HTTPS/persistence. Monitor budget alarms. Cleanup: delete test stack, orphan EBS snapshots/disks, buckets if authorized, load balancers, NAT gateway, logs, IP addresses and unused images. Do not delete production data without backup/approval.

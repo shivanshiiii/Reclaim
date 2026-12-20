@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "encoder": "lightweight",
+  "match_wait_seconds": 1.048,
+  "match_score": 1.0,
+  "checks": [
+    "register 3 accounts",
+    "create opposite listings",
+    "coordinate rounding and verification privacy",
+    "private details authorization",
+    "radius and text search",
+    "invalid and unauthorized image upload",
+    "actual image ranking",
+    "notification",
+    "claim privacy",
+    "match privacy",
+    "participant messaging",
+    "concurrent approval conflict",
+    "return",
+    "refresh and profile"
+  ]
+}

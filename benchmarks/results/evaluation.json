@@ -1,0 +1,1484 @@
+{
+  "encoder": "lightweight",
+  "model": "lightweight-histogram-hash-v1",
+  "pairs": 40,
+  "unused_tuning_pairs": 10,
+  "evaluation_pairs": 30,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "embedding_p50_ms": 3.717486500136147,
+  "embedding_p95_ms": 4.822515999694587,
+  "metrics": {
+    "keyword": {
+      "precision_at_5": 0.2000000000000001,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "rank_latency_p50_ms": 0.023965999844222097,
+      "rank_latency_p95_ms": 0.03672740008369143
+    },
+    "image": {
+      "precision_at_5": 0.18000000000000008,
+      "recall_at_5": 0.9,
+      "mrr_at_5": 0.5355555555555557,
+      "rank_latency_p50_ms": 0.48592300026939483,
+      "rank_latency_p95_ms": 0.5924574496020796
+    },
+    "text": {
+      "precision_at_5": 0.2000000000000001,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "rank_latency_p50_ms": 0.42805649991350947,
+      "rank_latency_p95_ms": 0.4648390498459775
+    },
+    "multimodal": {
+      "precision_at_5": 0.2000000000000001,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "rank_latency_p50_ms": 1.327208999555296,
+      "rank_latency_p95_ms": 1.5095182002369254
+    }
+  },
+  "raw": [
+    {
+      "mode": "keyword",
+      "query": "LOST-10",
+      "top5": [
+        "FOUND-10",
+        "FOUND-30",
+        "FOUND-35",
+        "FOUND-25",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-11",
+      "top5": [
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-36",
+        "FOUND-26",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-12",
+      "top5": [
+        "FOUND-12",
+        "FOUND-32",
+        "FOUND-37",
+        "FOUND-27",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-13",
+      "top5": [
+        "FOUND-13",
+        "FOUND-33",
+        "FOUND-38",
+        "FOUND-28",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-14",
+      "top5": [
+        "FOUND-14",
+        "FOUND-34",
+        "FOUND-39",
+        "FOUND-29",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-15",
+      "top5": [
+        "FOUND-15",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-16",
+      "top5": [
+        "FOUND-16",
+        "FOUND-36",
+        "FOUND-31",
+        "FOUND-26",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-17",
+      "top5": [
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-27",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-18",
+      "top5": [
+        "FOUND-18",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-19",
+      "top5": [
+        "FOUND-19",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-20",
+      "top5": [
+        "FOUND-20",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-15"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-21",
+      "top5": [
+        "FOUND-21",
+        "FOUND-36",
+        "FOUND-31",
+        "FOUND-26",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-22",
+      "top5": [
+        "FOUND-22",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-27",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-23",
+      "top5": [
+        "FOUND-23",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-18"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-24",
+      "top5": [
+        "FOUND-24",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-19"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-25",
+      "top5": [
+        "FOUND-25",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-20",
+        "FOUND-15"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-26",
+      "top5": [
+        "FOUND-26",
+        "FOUND-36",
+        "FOUND-31",
+        "FOUND-21",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-27",
+      "top5": [
+        "FOUND-27",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-22",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-28",
+      "top5": [
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-23",
+        "FOUND-18"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-29",
+      "top5": [
+        "FOUND-29",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-24",
+        "FOUND-19"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-30",
+      "top5": [
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-35",
+        "FOUND-25",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-31",
+      "top5": [
+        "FOUND-31",
+        "FOUND-11",
+        "FOUND-36",
+        "FOUND-26",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-32",
+      "top5": [
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-37",
+        "FOUND-27",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-33",
+      "top5": [
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-38",
+        "FOUND-28",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-34",
+      "top5": [
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-39",
+        "FOUND-29",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-35",
+      "top5": [
+        "FOUND-35",
+        "FOUND-15",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-36",
+      "top5": [
+        "FOUND-36",
+        "FOUND-16",
+        "FOUND-31",
+        "FOUND-26",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-37",
+      "top5": [
+        "FOUND-37",
+        "FOUND-17",
+        "FOUND-32",
+        "FOUND-27",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-38",
+      "top5": [
+        "FOUND-38",
+        "FOUND-18",
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "keyword",
+      "query": "LOST-39",
+      "top5": [
+        "FOUND-39",
+        "FOUND-19",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-10",
+      "top5": [
+        "FOUND-10",
+        "FOUND-35",
+        "FOUND-25",
+        "FOUND-15",
+        "FOUND-30"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-11",
+      "top5": [
+        "FOUND-11",
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-16",
+        "FOUND-31"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-12",
+      "top5": [
+        "FOUND-32",
+        "FOUND-17",
+        "FOUND-12",
+        "FOUND-37",
+        "FOUND-22"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-13",
+      "top5": [
+        "FOUND-38",
+        "FOUND-13",
+        "FOUND-28",
+        "FOUND-33",
+        "FOUND-23"
+      ],
+      "rank": 2
+    },
+    {
+      "mode": "image",
+      "query": "LOST-14",
+      "top5": [
+        "FOUND-34",
+        "FOUND-19",
+        "FOUND-39",
+        "FOUND-29",
+        "FOUND-14"
+      ],
+      "rank": 5
+    },
+    {
+      "mode": "image",
+      "query": "LOST-15",
+      "top5": [
+        "FOUND-15",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-10"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-16",
+      "top5": [
+        "FOUND-16",
+        "FOUND-26",
+        "FOUND-31",
+        "FOUND-21",
+        "FOUND-11"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-17",
+      "top5": [
+        "FOUND-32",
+        "FOUND-17",
+        "FOUND-22",
+        "FOUND-37",
+        "FOUND-12"
+      ],
+      "rank": 2
+    },
+    {
+      "mode": "image",
+      "query": "LOST-18",
+      "top5": [
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-23",
+        "FOUND-13"
+      ],
+      "rank": null
+    },
+    {
+      "mode": "image",
+      "query": "LOST-19",
+      "top5": [
+        "FOUND-39",
+        "FOUND-29",
+        "FOUND-19",
+        "FOUND-34",
+        "FOUND-14"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-20",
+      "top5": [
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-15",
+        "FOUND-20"
+      ],
+      "rank": 5
+    },
+    {
+      "mode": "image",
+      "query": "LOST-21",
+      "top5": [
+        "FOUND-21",
+        "FOUND-26",
+        "FOUND-16",
+        "FOUND-31",
+        "FOUND-11"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-22",
+      "top5": [
+        "FOUND-22",
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-12"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-23",
+      "top5": [
+        "FOUND-28",
+        "FOUND-33",
+        "FOUND-23",
+        "FOUND-38",
+        "FOUND-13"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-24",
+      "top5": [
+        "FOUND-39",
+        "FOUND-29",
+        "FOUND-34",
+        "FOUND-24",
+        "FOUND-14"
+      ],
+      "rank": 4
+    },
+    {
+      "mode": "image",
+      "query": "LOST-25",
+      "top5": [
+        "FOUND-35",
+        "FOUND-15",
+        "FOUND-25",
+        "FOUND-30",
+        "FOUND-10"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-26",
+      "top5": [
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-31",
+        "FOUND-11",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-27",
+      "top5": [
+        "FOUND-32",
+        "FOUND-37",
+        "FOUND-17",
+        "FOUND-22",
+        "FOUND-12"
+      ],
+      "rank": null
+    },
+    {
+      "mode": "image",
+      "query": "LOST-28",
+      "top5": [
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-23",
+        "FOUND-13"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-29",
+      "top5": [
+        "FOUND-29",
+        "FOUND-34",
+        "FOUND-19",
+        "FOUND-39",
+        "FOUND-14"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-30",
+      "top5": [
+        "FOUND-25",
+        "FOUND-30",
+        "FOUND-15",
+        "FOUND-35",
+        "FOUND-20"
+      ],
+      "rank": 2
+    },
+    {
+      "mode": "image",
+      "query": "LOST-31",
+      "top5": [
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-31",
+        "FOUND-16",
+        "FOUND-11"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-32",
+      "top5": [
+        "FOUND-17",
+        "FOUND-22",
+        "FOUND-32",
+        "FOUND-37",
+        "FOUND-12"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-33",
+      "top5": [
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-23",
+        "FOUND-13"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "image",
+      "query": "LOST-34",
+      "top5": [
+        "FOUND-29",
+        "FOUND-39",
+        "FOUND-24",
+        "FOUND-34",
+        "FOUND-14"
+      ],
+      "rank": 4
+    },
+    {
+      "mode": "image",
+      "query": "LOST-35",
+      "top5": [
+        "FOUND-10",
+        "FOUND-25",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-20"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-36",
+      "top5": [
+        "FOUND-11",
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-31",
+        "FOUND-16"
+      ],
+      "rank": null
+    },
+    {
+      "mode": "image",
+      "query": "LOST-37",
+      "top5": [
+        "FOUND-22",
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-12"
+      ],
+      "rank": 3
+    },
+    {
+      "mode": "image",
+      "query": "LOST-38",
+      "top5": [
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-13",
+        "FOUND-23",
+        "FOUND-33"
+      ],
+      "rank": 2
+    },
+    {
+      "mode": "image",
+      "query": "LOST-39",
+      "top5": [
+        "FOUND-29",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-19"
+      ],
+      "rank": 2
+    },
+    {
+      "mode": "text",
+      "query": "LOST-10",
+      "top5": [
+        "FOUND-10",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-15",
+        "FOUND-35"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-11",
+      "top5": [
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-26",
+        "FOUND-16",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-12",
+      "top5": [
+        "FOUND-12",
+        "FOUND-32",
+        "FOUND-27",
+        "FOUND-22",
+        "FOUND-37"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-13",
+      "top5": [
+        "FOUND-13",
+        "FOUND-33",
+        "FOUND-18",
+        "FOUND-38",
+        "FOUND-28"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-14",
+      "top5": [
+        "FOUND-14",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-19",
+        "FOUND-39"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-15",
+      "top5": [
+        "FOUND-15",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-16",
+      "top5": [
+        "FOUND-16",
+        "FOUND-36",
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-17",
+      "top5": [
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-18",
+      "top5": [
+        "FOUND-18",
+        "FOUND-38",
+        "FOUND-28",
+        "FOUND-33",
+        "FOUND-13"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-19",
+      "top5": [
+        "FOUND-19",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-20",
+      "top5": [
+        "FOUND-20",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-15",
+        "FOUND-25"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-21",
+      "top5": [
+        "FOUND-21",
+        "FOUND-16",
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-26"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-22",
+      "top5": [
+        "FOUND-22",
+        "FOUND-27",
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-23",
+      "top5": [
+        "FOUND-23",
+        "FOUND-13",
+        "FOUND-33",
+        "FOUND-18",
+        "FOUND-38"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-24",
+      "top5": [
+        "FOUND-24",
+        "FOUND-34",
+        "FOUND-19",
+        "FOUND-14",
+        "FOUND-29"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-25",
+      "top5": [
+        "FOUND-25",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-15",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-26",
+      "top5": [
+        "FOUND-26",
+        "FOUND-11",
+        "FOUND-16",
+        "FOUND-31",
+        "FOUND-21"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-27",
+      "top5": [
+        "FOUND-27",
+        "FOUND-22",
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-28",
+      "top5": [
+        "FOUND-28",
+        "FOUND-18",
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-38"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-29",
+      "top5": [
+        "FOUND-29",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-19",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-30",
+      "top5": [
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-25",
+        "FOUND-15",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-31",
+      "top5": [
+        "FOUND-31",
+        "FOUND-11",
+        "FOUND-16",
+        "FOUND-21",
+        "FOUND-26"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-32",
+      "top5": [
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-22",
+        "FOUND-17",
+        "FOUND-27"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-33",
+      "top5": [
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-18",
+        "FOUND-23",
+        "FOUND-38"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-34",
+      "top5": [
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-29",
+        "FOUND-19",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-35",
+      "top5": [
+        "FOUND-35",
+        "FOUND-15",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-20"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-36",
+      "top5": [
+        "FOUND-36",
+        "FOUND-16",
+        "FOUND-11",
+        "FOUND-26",
+        "FOUND-31"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-37",
+      "top5": [
+        "FOUND-37",
+        "FOUND-17",
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-22"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-38",
+      "top5": [
+        "FOUND-38",
+        "FOUND-18",
+        "FOUND-28",
+        "FOUND-33",
+        "FOUND-13"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "text",
+      "query": "LOST-39",
+      "top5": [
+        "FOUND-39",
+        "FOUND-19",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-10",
+      "top5": [
+        "FOUND-10",
+        "FOUND-30",
+        "FOUND-25",
+        "FOUND-35",
+        "FOUND-15"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-11",
+      "top5": [
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-12",
+      "top5": [
+        "FOUND-12",
+        "FOUND-32",
+        "FOUND-37",
+        "FOUND-22",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-13",
+      "top5": [
+        "FOUND-13",
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-14",
+      "top5": [
+        "FOUND-14",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-19",
+        "FOUND-39"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-15",
+      "top5": [
+        "FOUND-15",
+        "FOUND-35",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-25"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-16",
+      "top5": [
+        "FOUND-16",
+        "FOUND-36",
+        "FOUND-21",
+        "FOUND-26",
+        "FOUND-31"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-17",
+      "top5": [
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-22",
+        "FOUND-12"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-18",
+      "top5": [
+        "FOUND-18",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-28",
+        "FOUND-13"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-19",
+      "top5": [
+        "FOUND-19",
+        "FOUND-39",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-29"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-20",
+      "top5": [
+        "FOUND-20",
+        "FOUND-25",
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-35"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-21",
+      "top5": [
+        "FOUND-21",
+        "FOUND-16",
+        "FOUND-26",
+        "FOUND-31",
+        "FOUND-11"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-22",
+      "top5": [
+        "FOUND-22",
+        "FOUND-17",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-12"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-23",
+      "top5": [
+        "FOUND-23",
+        "FOUND-38",
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-28"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-24",
+      "top5": [
+        "FOUND-24",
+        "FOUND-34",
+        "FOUND-29",
+        "FOUND-14",
+        "FOUND-19"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-25",
+      "top5": [
+        "FOUND-25",
+        "FOUND-10",
+        "FOUND-30",
+        "FOUND-15",
+        "FOUND-35"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-26",
+      "top5": [
+        "FOUND-26",
+        "FOUND-11",
+        "FOUND-31",
+        "FOUND-21",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-27",
+      "top5": [
+        "FOUND-27",
+        "FOUND-22",
+        "FOUND-37",
+        "FOUND-32",
+        "FOUND-17"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-28",
+      "top5": [
+        "FOUND-28",
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-38",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-29",
+      "top5": [
+        "FOUND-29",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-19",
+        "FOUND-24"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-30",
+      "top5": [
+        "FOUND-30",
+        "FOUND-10",
+        "FOUND-25",
+        "FOUND-15",
+        "FOUND-35"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-31",
+      "top5": [
+        "FOUND-31",
+        "FOUND-11",
+        "FOUND-26",
+        "FOUND-21",
+        "FOUND-16"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-32",
+      "top5": [
+        "FOUND-32",
+        "FOUND-12",
+        "FOUND-17",
+        "FOUND-22",
+        "FOUND-37"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-33",
+      "top5": [
+        "FOUND-33",
+        "FOUND-13",
+        "FOUND-28",
+        "FOUND-38",
+        "FOUND-23"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-34",
+      "top5": [
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-29",
+        "FOUND-19",
+        "FOUND-39"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-35",
+      "top5": [
+        "FOUND-35",
+        "FOUND-15",
+        "FOUND-10",
+        "FOUND-30",
+        "FOUND-25"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-36",
+      "top5": [
+        "FOUND-36",
+        "FOUND-16",
+        "FOUND-21",
+        "FOUND-26",
+        "FOUND-11"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-37",
+      "top5": [
+        "FOUND-37",
+        "FOUND-17",
+        "FOUND-22",
+        "FOUND-32",
+        "FOUND-12"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-38",
+      "top5": [
+        "FOUND-38",
+        "FOUND-13",
+        "FOUND-28",
+        "FOUND-23",
+        "FOUND-33"
+      ],
+      "rank": 1
+    },
+    {
+      "mode": "multimodal",
+      "query": "LOST-39",
+      "top5": [
+        "FOUND-39",
+        "FOUND-19",
+        "FOUND-34",
+        "FOUND-14",
+        "FOUND-29"
+      ],
+      "rank": 1
+    }
+  ],
+  "limitations": "Procedurally drawn items, correlated attributes, same-category candidate pool; not real-world or ANN performance."
+}

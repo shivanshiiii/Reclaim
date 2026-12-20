@@ -1,0 +1,11 @@
+# Security and privacy
+
+* BCrypt cost 12; access JWT HS256 with 15-minute expiration and issuer check; random refresh token SHA-256 hash stored server-side and rotated on every refresh. Refresh cookie scoped to auth endpoints, HttpOnly, SameSite Strict, Secure in HTTPS deployment. Logout revokes refresh; existing access token remains valid for up to 15 minutes.
+* Resource ownership is checked explicitly in controller methods; claim/conversation membership checked on all access. WebSocket only accepts a valid JWT on first message and emits generic invalidation signals to a verified user, with REST enforcing conversation membership. No private data in socket frames; polling is fallback.
+* Access tokens held in frontend memory; service worker only caches versioned static assets and navigation shell. No API responses or private messages are cached.
+* JPEG/PNG decoder checks content and dimensions, re-encodes to strip EXIF and resize; object keys random, internal S3 gateway protected by constant-time service token check. The object URLs via API are intentionally public listing photos. Avoid photos containing faces/serial numbers.
+* Private verification and evidence use AES-GCM random nonces; deployment data key must be backed up securely. No rotation tooling. App authorization is still required to decrypt.
+* Rate limits Redis atomic Lua INCR/EXPIRE in compose or process-local dev. In production reverse proxy may cause shared IP caps; trusted proxy configuration needs hardening. SQL values bind via prepared statements; React escapes text; user-provided map popup text uses textContent.
+* Admin role must be granted out-of-band via DB by an operator; no self-assignment. Reports are human review signals. Blocking is enforced on message sends.
+* No payment, ID document collection, facial recognition or location history. Do not share addresses or sensitive identifiers. Public meeting recommended.
+* Before internet rollout: independent security review, secret rotation, reliable e-mail provider, rate limit and upload abuse tests, retention policy, object orphan cleanup, moderation policy, CSRF/CORS review, backup/restore verification. This is a portfolio implementation, not a security-audited product.

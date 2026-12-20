@@ -1,0 +1,15 @@
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferences jsonb NOT NULL DEFAULT '{"matches":true,"claims":true,"messages":true,"expiration":true}';
+ALTER TABLE listings ADD COLUMN IF NOT EXISTS expires_at bigint NOT NULL DEFAULT ((extract(epoch from now()) * 1000)::bigint + 2592000000);
+CREATE INDEX IF NOT EXISTS listing_expiry ON listings(expires_at) WHERE status IN ('ACTIVE','MATCH_FOUND');
+ALTER TABLE ownership_claims ADD COLUMN IF NOT EXISTS lost_id text REFERENCES listings ON DELETE SET NULL;
+ALTER TABLE ownership_claims ADD COLUMN IF NOT EXISTS risk_score integer NOT NULL DEFAULT 0;
+ALTER TABLE ownership_claims ADD COLUMN IF NOT EXISTS risk_reason text NOT NULL DEFAULT '';
+DROP INDEX IF EXISTS one_active_claim;
+CREATE UNIQUE INDEX IF NOT EXISTS one_active_claim ON ownership_claims(listing_id,claimant) WHERE status IN ('PENDING','UNDER_REVIEW','APPROVED');
+CREATE TABLE IF NOT EXISTS claim_evidence(id text PRIMARY KEY, claim_id text NOT NULL REFERENCES ownership_claims ON DELETE CASCADE, object_key text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS read_at timestamptz;
+CREATE INDEX IF NOT EXISTS unread_messages ON messages(claim_id,sender) WHERE read_at IS NULL;
+CREATE TABLE IF NOT EXISTS typing_status(claim_id text REFERENCES ownership_claims ON DELETE CASCADE,user_id text REFERENCES users ON DELETE CASCADE,expires_at bigint NOT NULL,PRIMARY KEY(claim_id,user_id));
+ALTER TABLE listing_embeddings ADD COLUMN IF NOT EXISTS revision integer NOT NULL DEFAULT 0;
+ALTER TABLE potential_matches ADD COLUMN IF NOT EXISTS lost_revision integer NOT NULL DEFAULT 0;
+ALTER TABLE potential_matches ADD COLUMN IF NOT EXISTS found_revision integer NOT NULL DEFAULT 0;

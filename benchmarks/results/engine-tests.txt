@@ -1,0 +1,16 @@
+test_attributes (test_engine.EngineTests.test_attributes) ... ok
+test_cosine (test_engine.EngineTests.test_cosine) ... ok
+test_dimensions (test_engine.EngineTests.test_dimensions) ... ok
+test_far (test_engine.EngineTests.test_far) ... ok
+test_fuzzy (test_engine.EngineTests.test_fuzzy) ... ok
+test_missing (test_engine.EngineTests.test_missing) ... ok
+test_near (test_engine.EngineTests.test_near) ... ok
+test_score (test_engine.EngineTests.test_score) ... ok
+test_status_type (test_engine.EngineTests.test_status_type) ... ok
+test_temporal (test_engine.EngineTests.test_temporal) ... ok
+test_topk (test_engine.EngineTests.test_topk) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.102s
+
+OK

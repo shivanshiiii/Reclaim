@@ -1,0 +1,13 @@
+# Deployment
+
+1. Install Docker Engine with Compose v2.24+ and Git. Clone/extract repository. Copy .env.example to .env. Default secrets are for localhost only.
+2. First run `docker compose up --build`. The neural build installs CPU Torch and downloads CLIP/MiniLM model weights on initial inference (allow network and several GB disk). Compose exposes frontend on localhost:8080; other ports are private. To run a quick low-resource demo set ENCODER_MODE=lightweight and NEURAL_BUILD=false before build.
+3. Wait for health checks, create two accounts, post a lost/found pair with photos, confirm suggested match and ownership claim, complete a return. Use `docker compose logs -f core-api worker matching` for troubleshooting.
+4. Seed synthetic data optionally: install httpx, numpy and Pillow; `python scripts/seed.py`. Login as owner@reclaim.test or finder@reclaim.test with ReclaimDemo123! on localhost only.
+5. For an existing authorized public host, set a DNS A record pointing to host and set DOMAIN, PUBLIC_URL, strong unique JWT_SECRET (32+ bytes), DATA_SECRET, SERVICE_TOKEN and all passwords. Set COOKIE_SECURE=true. Run `docker compose -f docker-compose.yml -f compose.production.yml up -d --build`. Caddy obtains TLS for DNS and exposes 80/443. Verify the exact workflow and logs, test mobile responsiveness, upload, account removal and web socket. Do not expose internal services or demo accounts.
+6. Reset mail demo: set SMTP_HOST=mailpit and `docker compose --profile dev up -d`; open local Mailpit at http://localhost:8025. Production needs a real SMTP provider and secure configuration; local SMTP is intentionally plaintext internal only.
+7. Monitoring: `docker compose --profile monitoring up -d`. Grafana localhost:3001, change initial password, never expose default login publicly. Prometheus localhost:9090. Dashboard includes HTTP request rate, error rate, mean latency and JVM metrics.
+8. Vercel: optional frontend build root frontend/; replace placeholder backend URL in vercel.json before deploying. Same-origin /api rewrites needed for cookie. WebSocket via Vercel rewrite may not support long-lived upgrades, polling remains fallback. Prefer single-host TLS for full workflow.
+9. Rollback: keep previous repo commit and image tags, ensure backward-compatible migrations, restore data only if tested. Backup database and object store, test restoration. Stop without deleting volumes using docker compose down. Only remove volumes if data destruction is explicitly authorized.
+
+Known status: container images, extension queries, Flyway execution, S3 and broker integrations have source/configuration but need a real Docker environment for verification. No public deployment was performed; no live URL.

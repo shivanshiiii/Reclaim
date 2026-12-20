@@ -1,0 +1,5 @@
+import {readdirSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const assets=['/','/index.html','/manifest.webmanifest','/icon-192.png','/icon-512.png',...readdirSync('dist/assets').map(x=>'/assets/'+x)]
+const version='reclaim-'+createHash('sha256').update(JSON.stringify(assets)).digest('hex').slice(0,12)
+writeFileSync('dist/sw.js',`const CACHE=${JSON.stringify(version)}, ASSETS=${JSON.stringify(assets)};self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('reclaim-')&&k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin||new URL(e.request.url).pathname.startsWith('/api/')||new URL(e.request.url).pathname.startsWith('/internal/'))return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('/index.html')));return}if(ASSETS.includes(new URL(e.request.url).pathname))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))})`)
