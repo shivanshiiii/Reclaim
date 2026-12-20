@@ -1,0 +1,14 @@
+2026-12-20 — published Railway HTTPS; synthetic disposable-account test
+PASS registration and authenticated profiles
+PASS creation, privacy and spatial search
+PASS private storage image uploads
+PASS neural image/text match; score=1.000; wait=3.9s
+PASS private evidence, review, authorization, messaging and read receipt
+PASS claim approval, linked return and refresh
+LIVE E2E PASSED
+Temporary account cleanup: 200
+Temporary account cleanup: 200
+Temporary account cleanup: 200
+
+Public HTTP checks: homepage 200, /explore 200, /actuator/health 200 (UP), /api/v1/listings 200, /api/v1/categories 200.
+This is a single synthetic functional check, not a scalability or model-accuracy benchmark.
